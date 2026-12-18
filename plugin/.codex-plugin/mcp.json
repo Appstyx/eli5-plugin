@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "eli5": {
+      "url": "https://api.eli5bot.com/mcp",
+      "tool_timeout_sec": 210,
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://api.eli5bot.com/oauth/authorize",
+            "tokenUrl": "https://api.eli5bot.com/oauth/token",
+            "registrationUrl": "https://api.eli5bot.com/oauth/register",
+            "client": {
+              "mode": "dcr"
+            }
+          }
+        }
+      }
+    }
+  }
+}

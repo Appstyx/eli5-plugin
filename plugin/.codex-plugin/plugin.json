@@ -1,0 +1,37 @@
+{
+  "name": "eli5",
+  "version": "1.0.0",
+  "description": "Explain a pull request or local changes, with an interactive visual review traced to the code: what changes, asked vs. done, what needs your judgment. One personal run per explanation.",
+  "author": {
+    "name": "Appstyx",
+    "email": "hello@eli5bot.com",
+    "url": "https://eli5bot.com"
+  },
+  "homepage": "https://eli5bot.com",
+  "skills": "./skills/",
+  "mcpServers": "./.codex-plugin/mcp.json",
+  "interface": {
+    "displayName": "ELI5",
+    "shortDescription": "Understand pull requests and local changes",
+    "category": "Developer Tools",
+    "defaultPrompt": [
+      "Use ELI5 to explain this pull request",
+      "Use ELI5 on my staged changes"
+    ],
+    "developerName": "Appstyx",
+    "longDescription": "Compare what a pull request does with what was requested, see what needs your judgment, and click through a visual review drawn for the change. Your assistant reads changes you can access and sends ELI5 and its model provider its observations, and short code excerpts when ELI5 asks. Requires a personal ELI5 GitHub App installation. One run per completed explanation.",
+    "websiteURL": "https://eli5bot.com",
+    "supportURL": "https://github.com/Appstyx/eli5-plugin#support",
+    "privacyPolicyURL": "https://eli5bot.com/privacy.html",
+    "termsOfServiceURL": "https://eli5bot.com/terms.html",
+    "brandColor": "#F28A4A",
+    "logo": "./assets/icon.png",
+    "composerIcon": "./assets/icon.png"
+  },
+  "repository": "https://github.com/Appstyx/eli5-plugin",
+  "license": "MIT",
+  "keywords": [
+    "pull requests",
+    "developer tools"
+  ]
+}

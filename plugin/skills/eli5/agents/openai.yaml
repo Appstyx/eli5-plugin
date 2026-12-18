@@ -1,0 +1,7 @@
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "eli5"
+      description: "Explain pull requests and local changes with ELI5"
+      transport: "streamable_http"
+      url: "https://api.eli5bot.com/mcp"

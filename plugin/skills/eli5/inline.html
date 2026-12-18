@@ -1,0 +1,627 @@
+<div id="eli5-review" data-review="ELI5_REVIEW_BASE64">
+  <style>
+    #eli5-review {
+      color-scheme: dark;
+      --bg: #111214;
+      --paper: #18191c;
+      --sunken: #0b0c0e;
+      --soft: #23252a;
+      --ink: #ecece9;
+      --sub: #b7b9bd;
+      --line: #2a2c30;
+      --line-strong: #3b3e43;
+      --rust: #f28a4a;
+      --accent-ink: #1c0e05;
+      --accent-soft: rgb(242 138 74 / 0.11);
+      --good: #5cc47e;
+      --good-soft: rgb(92 196 126 / 0.09);
+      --bad: #f0838b;
+      --bad-soft: rgb(240 131 139 / 0.09);
+      --radius: 6px;
+      --sans: "Schibsted Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
+      --display: "Bricolage Grotesque", "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      /* Dark only, so it carries its own background on light hosts. */
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      color: var(--ink);
+      font: 14px/1.5 var(--sans);
+    }
+    #eli5-review .e-lead {
+      margin: 0 0 16px;
+    }
+    #eli5-review .e-lead strong {
+      color: var(--rust);
+      font-family: var(--display);
+      font-stretch: 85%;
+      font-weight: 800;
+      margin-right: 8px;
+    }
+    #eli5-review .e-foot {
+      border-top: 1px solid var(--line);
+      padding: 10px 0;
+    }
+    #eli5-review .e-foot > summary {
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    #eli5-review .e-fact {
+      padding: 10px 0;
+    }
+    #eli5-review .e-fact p {
+      margin: 4px 0 0;
+    }
+    #eli5-review .e-fact + .e-fact {
+      border-top: 1px solid var(--line);
+    }
+    #eli5-review .ev {
+      margin-bottom: 18px;
+    }
+    #eli5-review#eli5-review .cite {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      border-radius: var(--radius);
+      padding: 1px 5px;
+      color: var(--rust);
+      font: 12px/1.5 var(--mono);
+      cursor: pointer;
+    }
+    #eli5-review .report {
+      gap: 12px;
+      margin: 12px 0 0;
+    }
+    #eli5-review .report section {
+      padding: 14px;
+    }
+    #eli5-review .e-observation {
+      margin: 10px 0;
+      padding: 2px 14px;
+      background: var(--sunken);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      border-radius: var(--radius);
+      display: flow-root;
+    }
+    #eli5-review#eli5-review .e-observation button {
+      float: right;
+      margin: 9px 0 6px 12px;
+      color: var(--rust);
+      background: none;
+      border: 0;
+      cursor: pointer;
+      font: inherit;
+    }
+    #eli5-review#eli5-review .cite[aria-expanded="true"] {
+      background: var(--rust);
+      border-color: var(--rust);
+      color: var(--accent-ink);
+    }
+    #eli5-review [hidden] {
+  display: none !important;
+}
+#eli5-review {
+  overflow-wrap: anywhere;
+}
+/* Claude's widget frame styles every button through button:not(#action-btns button, …), which counts as an ID.
+   The doubled ID below outranks it, so our buttons keep their own size and colors there. */
+#eli5-review#eli5-review :is(.cite, .ev button, .e-observation button) {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+#eli5-review :is(.ev, .report, .ev *, .report *) {
+  box-sizing: border-box;
+  min-width: 0;
+}
+.ev,
+.ev-stack {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+}
+.ev {
+  color: var(--ink);
+  font: 15px/1.5 var(--sans);
+}
+.ev :is(h2, h3, p) {
+  margin: 0;
+  color: inherit;
+}
+.ev :is(h2, h3) {
+  font-family: var(--display);
+  font-stretch: 85%;
+  font-weight: 700;
+}
+.ev h2 {
+  font-size: 21px;
+  letter-spacing: -0.025em;
+  line-height: 1.22;
+}
+.ev h3 {
+  font-size: 17px;
+  line-height: 1.3;
+}
+.ev-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ev-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(224px, 100%), 1fr));
+  gap: 14px;
+}
+.ev-panel {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--sunken);
+}
+.ev .ev-muted {
+  color: var(--sub);
+  font-size: 13px;
+}
+#eli5-review#eli5-review .ev-button {
+  font: 600 13px/1.4 var(--sans);
+  cursor: pointer;
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  padding: 7px 12px;
+  border-radius: var(--radius);
+}
+#eli5-review#eli5-review .ev-button:hover {
+  background: var(--soft);
+}
+#eli5-review#eli5-review .ev-button[aria-pressed="true"] {
+  background: var(--rust);
+  border-color: var(--rust);
+  color: var(--accent-ink);
+}
+.ev input {
+  accent-color: var(--rust);
+}
+.ev input[type="range"] {
+  width: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+.report {
+  font-size: 15px;
+  line-height: 1.55;
+  display: grid;
+  gap: 22px;
+}
+.report :is(h2, h3, p) {
+  margin: 0;
+  color: var(--ink);
+}
+.report :is(h2, h3) {
+  font-family: var(--display);
+  font-stretch: 85%;
+  font-weight: 700;
+}
+.report h2 {
+  font-size: 20px;
+  letter-spacing: -0.025em;
+  line-height: 1.3;
+}
+.report h3 {
+  font-size: 17px;
+  letter-spacing: -0.012em;
+  line-height: 1.3;
+}
+.report section {
+  padding: 24px 28px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.report .focus {
+  background: var(--accent-soft);
+  border-color: rgb(242 138 74 / 0.35);
+}
+.report .focus h2,
+.report .extra {
+  color: var(--rust);
+}
+.report .topic {
+  padding-top: 20px;
+}
+.report .topic + .topic {
+  border-top: 1px solid var(--line);
+  margin-top: 22px;
+}
+.report .entry {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+}
+.report .entry-text {
+  flex: 1;
+}
+.report .entry-text > strong {
+  display: block;
+  margin-bottom: 4px;
+}
+.report .entry p {
+  display: inline;
+  margin-right: 8px;
+}
+.report .entry .cite {
+  margin: 0;
+  vertical-align: baseline;
+}
+.report .entry > .compact {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  padding: 4px;
+  color: var(--sub);
+  background: none;
+}
+.report .entry > .compact:is(:hover, :focus-visible) {
+  background: var(--soft);
+  color: var(--ink);
+}
+.report .entry > .compact:disabled {
+  background: var(--good-soft);
+  color: var(--good);
+}
+.report .requirement {
+  margin-bottom: 4px;
+}
+.report .entry:has(.requirement) {
+  border-left: 2px solid var(--line-strong);
+  padding-left: 14px;
+  margin-top: 16px;
+}
+.report .requirement-head {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  margin-bottom: 5px;
+  flex-wrap: wrap;
+}
+.report .category {
+  color: var(--sub);
+  font-size: 13px;
+  font-weight: 600;
+}
+.report .status {
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: var(--radius);
+  line-height: 1.5;
+  padding: 2px 7px;
+  background: var(--soft);
+  margin: 0;
+}
+.report .status.done {
+  background: var(--good-soft);
+  color: var(--good);
+}
+.report .status.partial {
+  background: var(--accent-soft);
+  color: var(--rust);
+}
+.report .status.not_done {
+  background: var(--bad-soft);
+  color: var(--bad);
+}
+.report .decisions {
+  margin-top: 14px;
+}
+.report .decisions summary {
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--rust);
+  font-weight: 550;
+  width: fit-content;
+}
+.report .decisions .entry {
+  margin-left: 14px;
+}
+@media (max-width: 610px) {
+  .report {
+    gap: 14px;
+    font-size: 14px;
+  }
+  .report section {
+    padding: 16px;
+  }
+  .report h2 {
+    font-size: 18px;
+  }
+  .report h3 {
+    font-size: 16px;
+  }
+  .report .entry {
+    gap: 4px;
+  }
+}
+
+.report .topic {
+  scroll-margin-top: 16px;
+}
+#eli5-review#eli5-review .topic-link {
+  cursor: pointer;
+  background: none;
+  color: inherit;
+  font: inherit;
+  border: 0;
+  padding: 0;
+  text-align: left;
+}
+#eli5-review#eli5-review .topic-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+  </style>
+  <script>
+    (() => {
+      function el(tag, cls, ...children) {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  node.append(...children.filter((x) => x != null));
+  return node;
+}
+function groupTopics(result, topics) {
+  const groups = new Map();
+  const make = (title) => ({ title, changes: [], requested: [], decisions: [], extras: [] });
+  const unlinked = make(null);
+  for (const kind of ["changes", "requested", "decisions", "extras"]) {
+    result[kind].forEach((row, index) => {
+      const title = topics?.[row.ref]?.trim() || row.ref;
+      if (row.ref && !groups.has(title)) groups.set(title, make(title));
+      const group = row.ref ? groups.get(title) : unlinked;
+      group[kind].push(kind === "decisions" ? { ...row, number: index + 1 } : row);
+    });
+  }
+  return { groups: [...groups.values()], unlinked };
+}
+function explanation(data, cite, prose, t, draftFor) {
+  const { groups, unlinked } = groupTopics(data, data.topics);
+  const status = {
+    done: t("Done", "Fatto"),
+    partial: t("Partial", "Parziale"),
+    not_done: t("Not done", "Non fatto"),
+    unclear: t("Unclear", "Non verificabile"),
+  };
+  const sheet = el("div", "report");
+  const section = (name, cls = "") => {
+    const node = el("section", cls, el("h2", "", name));
+    sheet.append(node);
+    return node;
+  };
+  const entry = (row, label) => {
+    return el("div", "entry", el("div", "entry-text", label, prose(row.text), cite(row.ref)), draftFor?.(row));
+  };
+  const links = new Map();
+  const focus = data.local ? data.qa : data.judgment;
+  if (focus.length) {
+    const block = section(
+      data.local ? t("What to test", "Cosa verificare") : t("Needs your judgment", "Serve il tuo giudizio"),
+      "focus",
+    );
+    for (const row of focus) {
+      const title = data.topics?.[row.ref];
+      const heading = title ? el("strong", "", title) : null;
+      if (heading) links.set(heading, title);
+      block.append(entry(row, heading));
+    }
+  }
+  function contents(group, parent) {
+    for (const row of group.changes) parent.append(entry(row));
+    for (const row of group.requested) {
+      const prompt = el(
+        "div",
+        "requirement",
+        el(
+          "div",
+          "requirement-head",
+          el("span", "category", t("Request ", "Richiesta ") + row.item),
+          el("span", "status " + row.status, status[row.status]),
+        ),
+        el("strong", "", row.question),
+      );
+      parent.append(entry(row, prompt));
+    }
+    for (const row of group.extras) parent.append(entry(row, el("strong", "extra", t("Not asked", "Non richiesto"))));
+    if (group.decisions.length) {
+      const ids = group.decisions.map((row) => "D" + row.number).join(", ");
+      const name = group.decisions.length > 1 ? t("Decisions", "Decisioni") : t("Decision", "Decisione");
+      const details = el("details", "decisions", el("summary", "", name + " · " + ids));
+      details.open = !group.changes.length;
+      for (const row of group.decisions)
+        details.append(entry(row, group.decisions.length > 1 ? el("strong", "category", "D" + row.number) : null));
+      parent.append(details);
+    }
+  }
+  if (groups.length) {
+    const block = section(
+      data.local ? t("Before → After", "Prima → Dopo") : t("What changes", "Cosa cambia"),
+      "topics",
+    );
+    for (const group of groups) {
+      const topic = el("article", "topic", el("h3", "", group.title));
+      for (const [heading, title] of links) {
+        if (title !== group.title) continue;
+        const jump = el("button", "topic-link", title + " ↓");
+        jump.type = "button";
+        jump.addEventListener("click", () => {
+          topic.scrollIntoView({ block: "start" });
+          topic.focus({ preventScroll: true });
+        });
+        topic.tabIndex = -1;
+        heading.replaceChildren(jump);
+      }
+      contents(group, topic);
+      block.append(topic);
+    }
+  }
+  if (unlinked.requested.length || unlinked.extras.length || unlinked.decisions.length || unlinked.changes.length) {
+    contents(unlinked, section(t("Without a direct reference", "Senza riferimento diretto")));
+  }
+  if (data.unresolved.length) {
+    const block = section(t("Open questions", "Questioni aperte"));
+    for (const text of data.unresolved) block.append(entry({ text }));
+  }
+  return sheet;
+}
+function setupView(target, input, cite, mount, host) {
+  target.draw = (draw) => {
+    let state,
+      mounted = false;
+    const root = el("div", "ev");
+    const save = (next) => {
+      state = next;
+      host?.setWidgetState?.({ modelContent: null, privateContent: state })?.catch(() => {});
+    };
+    function render(saved) {
+      if (mounted && JSON.stringify(saved) === JSON.stringify(state)) return;
+      state = saved;
+      root.replaceChildren();
+      draw({
+        root,
+        el,
+        cite,
+        state: state ?? {},
+        save,
+        result: input.result,
+        findings: input.initial.findings,
+        topics: input.topics,
+      });
+      if (!mounted && root.hasChildNodes()) {
+        mount(root);
+        mounted = true;
+      }
+    }
+    render(host?.widgetState?.privateContent);
+    if (host)
+      window.addEventListener("openai:set_globals", (event) => {
+        const globals = event.detail?.globals;
+        if (globals && Object.hasOwn(globals, "widgetState")) render(globals.widgetState?.privateContent);
+      });
+  };
+}
+function reviewContent({ initial, result, local = {} }) {
+  if (result?.summary) return result;
+  const facts = initial.findings;
+  const cited = (row) => row?.text && facts.some((item) => item.ref === row.ref);
+  const changes = facts
+    .filter((item) => item.before)
+    .map(({ before, fact, ref }) => ({ text: before + " → " + fact, ref }));
+  const first = facts[0];
+  return {
+    local: true,
+    summary: cited(local.summary) ? local.summary : { text: first.fact, ref: first.ref },
+    changes,
+    qa: (local.qa || []).filter(cited),
+    judgment: [],
+    decisions: [],
+    extras: [],
+    requested: [],
+    unresolved: initial.unresolved,
+  };
+}
+function displayData(raw) {
+  const { initial, topics = {}, lang = "en" } = raw;
+  return { result: reviewContent(raw), initial, topics, lang };
+}
+function decode(payload) {
+  return JSON.parse(
+    new TextDecoder("utf-8", { fatal: true }).decode(Uint8Array.from(atob(payload), (c) => c.charCodeAt(0))),
+  );
+}
+function inlineData(payload) {
+  return displayData(decode(payload));
+}
+      const target = document.getElementById("eli5-review");
+      const input = inlineData(target.dataset.review);
+      const { initial, result, topics, lang } = input;
+      const t = (en, it) => (lang === "it" ? it : en);
+      target.lang = t("en", "it");
+      const panel = el("aside", "e-observation");
+      panel.setAttribute("aria-live", "polite");
+      const close = el("button", "cursor-interaction", t("Close", "Chiudi"));
+      let selected;
+      function dismiss() {
+        selected?.setAttribute("aria-expanded", "false");
+        panel.remove();
+        selected = undefined;
+      }
+      close.addEventListener("click", () => {
+        selected?.focus();
+        dismiss();
+      });
+      const fact = (row) =>
+        el(
+          "div",
+          "e-fact",
+          el("strong", "", row.ref + (topics[row.ref] ? " · " + topics[row.ref] : "")),
+          row.before ? el("p", "", t("Before · ", "Prima · ") + row.before) : null,
+          el("p", "", (row.before ? t("After · ", "Dopo · ") : "") + row.fact),
+        );
+      function cite(ref) {
+        const row = initial.findings.find((item) => item.ref === ref);
+        if (!row) return;
+        const btn = el("button", "cite cursor-interaction", ref);
+        btn.type = "button";
+        btn.setAttribute("aria-expanded", "false");
+        btn.addEventListener("click", () => {
+          const open = selected !== btn;
+          dismiss();
+          if (!open) return;
+          selected = btn;
+          btn.setAttribute("aria-expanded", "true");
+          panel.replaceChildren(close, fact(row));
+          const anchor = btn.closest(".entry,.e-lead,.ev");
+          anchor.after(panel);
+          panel.scrollIntoView({ block: "nearest" });
+        });
+        return btn;
+      }
+      const lead = el(
+        "p",
+        "e-lead",
+        el("strong", "", result.local ? t("Local review", "Review locale") : "ELI5"),
+        result.summary.text,
+        " ",
+        cite(result.summary.ref),
+      );
+      const data = {
+        ...result,
+        topics,
+        requested: result.requested.map((row) => ({ ...row, question: initial.requested[row.item - 1] })),
+      };
+      const body = explanation(data, cite, (text) => el("p", "", text), t);
+      const detail = el(
+        "details",
+        "e-foot",
+        el("summary", "cursor-interaction", t("Explanation", "Spiegazione")),
+        body,
+      );
+      target.append(
+        lead,
+        detail,
+        el(
+          "details",
+          "e-foot",
+          el("summary", "cursor-interaction", t("Evidence · ", "Fonti · ") + initial.findings.length),
+          ...initial.findings.map(fact),
+        ),
+      );
+      setupView(target, input, cite, (root) => detail.before(root), window.openai);
+    })();
+  </script>
+  <script>
+    /*ELI5_VIEW_JS*/
+  </script>
+</div>

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "eli5": {
+      "url": "https://api.eli5bot.com/mcp",
+      "type": "http"
+    }
+  }
+}

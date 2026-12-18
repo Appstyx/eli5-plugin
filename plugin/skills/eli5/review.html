@@ -1,0 +1,1278 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-tIqZWzXspYnTF9a77u3dv1xfvWpQ1TXCHqCm50hwyhg=' 'sha256-ELI5_VIEW_HASH'; style-src 'sha256-Ls1eFKcyQC8LthwdghOER9tfMg+gKrpRNBmHOfJPLWE='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>ELI5 · Private review</title><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjI4IDI4IDQ1NiA0NTYiPjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiBmaWxsPSIjMTExMjE0Ii8+PHJlY3QgeD0iOTYiIHk9IjExMSIgd2lkdGg9IjIzNyIgaGVpZ2h0PSI1MCIgcng9IjEwIiBmaWxsPSIjZWNlY2U5Ii8+PHJlY3QgeD0iOTYiIHk9IjE5MSIgd2lkdGg9IjIxMiIgaGVpZ2h0PSI1MCIgcng9IjEwIiBmaWxsPSIjOGY5Mjk4Ii8+PHBhdGggZD0iTTk1IDI3M0MxODAgMjY4IDMzMCAyNjYgNDIxIDI2OEM0MjggMjcwIDQzMSAyNzYgNDI3IDI4MUM0MzMgMjg1IDQzNCAyOTMgNDI4IDI5N0w0MzIgMzA0QzQzMSAzMTEgNDI2IDMxNyA0MTggMzE5QzMzMCAzMjIgMTkwIDMyNCA5NiAzMjVDODkgMzIzIDg3IDMxNyA5MSAzMTJDODYgMzA2IDg3IDI5OCA5MiAyOTRMODcgMjg4Qzg4IDI4MSA5MCAyNzUgOTUgMjczWiIgZmlsbD0iI2YyOGE0YSIvPjxyZWN0IHg9Ijk2IiB5PSIzNTEiIHdpZHRoPSIyNTQiIGhlaWdodD0iNTAiIHJ4PSIxMCIgZmlsbD0iIzhmOTI5OCIvPjwvc3ZnPgo="><style>:root {
+  color-scheme: dark;
+  --bg: #111214;
+  --paper: #18191c;
+  --sunken: #0b0c0e;
+  --soft: #23252a;
+  --ink: #ecece9;
+  --sub: #b7b9bd;
+  --faint: #8f9298;
+  --line: #2a2c30;
+  --line-strong: #3b3e43;
+  --rust: #f28a4a;
+  --accent-ink: #1c0e05;
+  --accent-soft: rgb(242 138 74 / 0.11);
+  --good: #5cc47e;
+  --good-soft: rgb(92 196 126 / 0.09);
+  --bad: #f0838b;
+  --bad-soft: rgb(240 131 139 / 0.09);
+  --radius: 6px;
+  --sans: "Schibsted Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --display: "Bricolage Grotesque", "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font: 400 15px/1.55 var(--sans);
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+::selection {
+  background: rgb(242 138 74 / 0.3);
+}
+body,
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+button,
+select,
+input,
+textarea {
+  color: inherit;
+  font: inherit;
+  accent-color: var(--rust);
+}
+button,
+a,
+select,
+input {
+  cursor: pointer;
+}
+button,
+a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  max-width: 100%;
+  border: 0;
+  background: none;
+  color: inherit;
+  padding: 0;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+button {
+  border-radius: var(--radius);
+}
+button:disabled {
+  cursor: default;
+}
+button:hover:enabled,
+a:hover {
+  color: var(--rust);
+}
+:focus-visible {
+  outline: 2px solid var(--rust);
+  outline-offset: 2px;
+}
+svg.icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+h1,
+h2,
+h3,
+strong {
+  font-weight: 650;
+  line-height: 1.2;
+}
+h1,
+h2,
+h3,
+.identity strong {
+  font-family: var(--display);
+  font-stretch: 85%;
+  font-weight: 700;
+}
+h1 {
+  letter-spacing: -0.035em;
+  font-size: clamp(28px, 3vw, 39px);
+  font-weight: 800;
+  text-wrap: balance;
+}
+h2 {
+  letter-spacing: -0.025em;
+  font-size: 21px;
+}
+h3 {
+  letter-spacing: -0.025em;
+  font-size: 22px;
+}
+.row,
+.private,
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.spread {
+  justify-content: space-between;
+}
+.wrap {
+  flex-wrap: wrap;
+}
+.shell {
+  max-width: 960px;
+  margin: auto;
+  padding-inline: 36px;
+}
+header {
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+header > .shell {
+  padding-block: 15px;
+  gap: 18px;
+}
+.identity {
+  gap: 0;
+}
+.identity .mark {
+  width: 0.815em;
+  height: 0.693em;
+  margin-right: 0.2em;
+  font-size: 22px;
+}
+.identity strong {
+  letter-spacing: -0.03em;
+  font-size: 22px;
+  font-weight: 800;
+}
+.identity a {
+  margin-left: 16px;
+  padding-left: 16px;
+  border-left: 1px solid var(--line);
+  font-size: 14px;
+  min-height: 22px;
+}
+.identity a svg:first-child,
+.identity a svg:last-child {
+  color: var(--faint);
+}
+.identity a svg:last-child {
+  width: 13px;
+}
+.private,
+.subtle {
+  color: var(--sub);
+}
+.private {
+  font-size: 13px;
+  gap: 5px;
+  margin-right: 10px;
+}
+.primary,
+.secondary,
+.quiet {
+  font-size: 14px;
+  font-weight: 600;
+  padding: 9px 14px;
+  border: 1px solid transparent;
+}
+.primary,
+.primary:hover:enabled {
+  background: var(--rust);
+  color: var(--accent-ink);
+}
+.primary:hover:enabled {
+  filter: brightness(1.06);
+}
+.secondary,
+.quiet {
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+.secondary:hover:enabled,
+.quiet:hover:enabled {
+  color: var(--ink);
+  background: var(--soft);
+}
+.primary:disabled,
+.secondary:disabled {
+  opacity: 0.55;
+}
+.filled:after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: var(--accent-ink);
+  border-radius: 50%;
+  margin-left: 3px;
+}
+.headline {
+  padding: 34px 0 16px;
+}
+.summary {
+  margin-top: 12px;
+  max-width: 910px;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--sub);
+}
+.summary p {
+  display: inline;
+  margin-right: 10px;
+}
+main > nav {
+  display: flex;
+  gap: 28px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 24px;
+}
+main > nav button {
+  padding: 12px 0 14px;
+  font-size: 15px;
+  border-radius: 0;
+  color: var(--sub);
+  position: relative;
+}
+main > nav [aria-pressed="true"] {
+  color: var(--ink);
+}
+main > nav [aria-pressed="true"]:after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--rust);
+}
+[hidden] {
+  display: none !important;
+}
+main {
+  padding-bottom: 48px;
+}
+.card,
+dialog {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+.point {
+  padding-block: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.point:last-child {
+  border: none;
+  padding-bottom: 0;
+}
+.add {
+  gap: 3px;
+  padding: 5px 8px;
+  color: var(--ink);
+  background: var(--soft);
+  white-space: nowrap;
+}
+.add:disabled {
+  color: var(--good);
+  background: var(--good-soft);
+}
+.cite {
+  font: 12px/1.4 var(--mono);
+  color: var(--sub);
+  vertical-align: middle;
+  gap: 0;
+  justify-content: start;
+  padding: 2px 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.cite .filename {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cite .line {
+  flex: none;
+  white-space: nowrap;
+}
+.ev .cite {
+  gap: 0;
+  color: var(--rust);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  padding: 1px 5px;
+}
+.ev .cite :is(svg, .filename, .line-number) {
+  display: none;
+}
+.cite svg {
+  width: 14px;
+  margin-right: 4px;
+}
+.cite:hover .filename,
+.source a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.eyebrow {
+  color: var(--rust);
+  font: 600 11px/1.4 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  gap: 6px;
+}
+select,
+textarea {
+  background: var(--paper);
+  background: var(--sunken);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  padding: 11px 12px;
+  width: 100%;
+  appearance: none;
+}
+.source {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  border-radius: var(--radius);
+  background: var(--sunken);
+  border: 1px solid var(--line);
+  padding: 14px;
+}
+.source a {
+  color: var(--rust);
+}
+.source code {
+  flex: 1 1 220px;
+}
+code {
+  font: 13px/1.6 var(--mono);
+  overflow-wrap: anywhere;
+}
+.observation p {
+  margin: 8px 0 12px;
+}
+.observation:empty {
+  display: none;
+}
+dialog {
+  width: min(580px, 94vw);
+  color: inherit;
+}
+dialog::backdrop {
+  background: rgb(0 0 0 / 0.6);
+  backdrop-filter: blur(3px);
+}
+dialog p {
+  margin: 14px 0 20px;
+}
+dialog .quiet {
+  padding: 6px;
+}
+dialog textarea {
+  resize: vertical;
+  min-height: clamp(150px, 38vh, 450px);
+  margin-bottom: 14px;
+}
+@media (max-width: 960px) {
+  .shell {
+    padding-inline: 22px;
+  }
+
+  .private {
+    display: none;
+  }
+}
+@media (max-width: 610px) {
+  .shell {
+    padding-inline: 14px;
+  }
+  header > .shell {
+    padding-block: 12px;
+    gap: 4px;
+  }
+  .identity {
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .identity .mark,
+  .identity strong {
+    font-size: 19px;
+  }
+  .identity a {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: 12px;
+    flex-basis: 100%;
+    justify-content: start;
+  }
+  .identity a svg {
+    display: none;
+  }
+  header .primary {
+    white-space: nowrap;
+    padding: 9px 10px;
+    font-size: 13px;
+  }
+  header .row:last-child {
+    flex-shrink: 0;
+  }
+  .headline {
+    padding: 21px 0 10px;
+  }
+  .summary {
+    font-size: 15px;
+  }
+  main > nav {
+    gap: 15px;
+    margin-bottom: 15px;
+  }
+  main > nav button {
+    font-size: 13px;
+  }
+  .card,
+  dialog {
+    padding: 17px;
+  }
+}
+#eli5-review [hidden] {
+  display: none !important;
+}
+#eli5-review {
+  overflow-wrap: anywhere;
+}
+/* Claude's widget frame styles every button through button:not(#action-btns button, …), which counts as an ID.
+   The doubled ID below outranks it, so our buttons keep their own size and colors there. */
+#eli5-review#eli5-review :is(.cite, .ev button, .e-observation button) {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+#eli5-review :is(.ev, .report, .ev *, .report *) {
+  box-sizing: border-box;
+  min-width: 0;
+}
+.ev,
+.ev-stack {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+}
+.ev {
+  color: var(--ink);
+  font: 15px/1.5 var(--sans);
+}
+.ev :is(h2, h3, p) {
+  margin: 0;
+  color: inherit;
+}
+.ev :is(h2, h3) {
+  font-family: var(--display);
+  font-stretch: 85%;
+  font-weight: 700;
+}
+.ev h2 {
+  font-size: 21px;
+  letter-spacing: -0.025em;
+  line-height: 1.22;
+}
+.ev h3 {
+  font-size: 17px;
+  line-height: 1.3;
+}
+.ev-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ev-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(224px, 100%), 1fr));
+  gap: 14px;
+}
+.ev-panel {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--sunken);
+}
+.ev .ev-muted {
+  color: var(--sub);
+  font-size: 13px;
+}
+#eli5-review#eli5-review .ev-button {
+  font: 600 13px/1.4 var(--sans);
+  cursor: pointer;
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  padding: 7px 12px;
+  border-radius: var(--radius);
+}
+#eli5-review#eli5-review .ev-button:hover {
+  background: var(--soft);
+}
+#eli5-review#eli5-review .ev-button[aria-pressed="true"] {
+  background: var(--rust);
+  border-color: var(--rust);
+  color: var(--accent-ink);
+}
+.ev input {
+  accent-color: var(--rust);
+}
+.ev input[type="range"] {
+  width: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+.report {
+  font-size: 15px;
+  line-height: 1.55;
+  display: grid;
+  gap: 22px;
+}
+.report :is(h2, h3, p) {
+  margin: 0;
+  color: var(--ink);
+}
+.report :is(h2, h3) {
+  font-family: var(--display);
+  font-stretch: 85%;
+  font-weight: 700;
+}
+.report h2 {
+  font-size: 20px;
+  letter-spacing: -0.025em;
+  line-height: 1.3;
+}
+.report h3 {
+  font-size: 17px;
+  letter-spacing: -0.012em;
+  line-height: 1.3;
+}
+.report section {
+  padding: 24px 28px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.report .focus {
+  background: var(--accent-soft);
+  border-color: rgb(242 138 74 / 0.35);
+}
+.report .focus h2,
+.report .extra {
+  color: var(--rust);
+}
+.report .topic {
+  padding-top: 20px;
+}
+.report .topic + .topic {
+  border-top: 1px solid var(--line);
+  margin-top: 22px;
+}
+.report .entry {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+}
+.report .entry-text {
+  flex: 1;
+}
+.report .entry-text > strong {
+  display: block;
+  margin-bottom: 4px;
+}
+.report .entry p {
+  display: inline;
+  margin-right: 8px;
+}
+.report .entry .cite {
+  margin: 0;
+  vertical-align: baseline;
+}
+.report .entry > .compact {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  padding: 4px;
+  color: var(--sub);
+  background: none;
+}
+.report .entry > .compact:is(:hover, :focus-visible) {
+  background: var(--soft);
+  color: var(--ink);
+}
+.report .entry > .compact:disabled {
+  background: var(--good-soft);
+  color: var(--good);
+}
+.report .requirement {
+  margin-bottom: 4px;
+}
+.report .entry:has(.requirement) {
+  border-left: 2px solid var(--line-strong);
+  padding-left: 14px;
+  margin-top: 16px;
+}
+.report .requirement-head {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  margin-bottom: 5px;
+  flex-wrap: wrap;
+}
+.report .category {
+  color: var(--sub);
+  font-size: 13px;
+  font-weight: 600;
+}
+.report .status {
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: var(--radius);
+  line-height: 1.5;
+  padding: 2px 7px;
+  background: var(--soft);
+  margin: 0;
+}
+.report .status.done {
+  background: var(--good-soft);
+  color: var(--good);
+}
+.report .status.partial {
+  background: var(--accent-soft);
+  color: var(--rust);
+}
+.report .status.not_done {
+  background: var(--bad-soft);
+  color: var(--bad);
+}
+.report .decisions {
+  margin-top: 14px;
+}
+.report .decisions summary {
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--rust);
+  font-weight: 550;
+  width: fit-content;
+}
+.report .decisions .entry {
+  margin-left: 14px;
+}
+@media (max-width: 610px) {
+  .report {
+    gap: 14px;
+    font-size: 14px;
+  }
+  .report section {
+    padding: 16px;
+  }
+  .report h2 {
+    font-size: 18px;
+  }
+  .report h3 {
+    font-size: 16px;
+  }
+  .report .entry {
+    gap: 4px;
+  }
+}
+
+.report .topic {
+  scroll-margin-top: 16px;
+}
+#eli5-review#eli5-review .topic-link {
+  cursor: pointer;
+  background: none;
+  color: inherit;
+  font: inherit;
+  border: 0;
+  padding: 0;
+  text-align: left;
+}
+#eli5-review#eli5-review .topic-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+</style></head><body><noscript>Open in a browser with JavaScript enabled, or use the text explanation in chat.</noscript><script type="application/json" id="data">ELI5_REVIEW_BASE64</script><script>function el(tag, cls, ...children) {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  node.append(...children.filter((x) => x != null));
+  return node;
+}
+function groupTopics(result, topics) {
+  const groups = new Map();
+  const make = (title) => ({ title, changes: [], requested: [], decisions: [], extras: [] });
+  const unlinked = make(null);
+  for (const kind of ["changes", "requested", "decisions", "extras"]) {
+    result[kind].forEach((row, index) => {
+      const title = topics?.[row.ref]?.trim() || row.ref;
+      if (row.ref && !groups.has(title)) groups.set(title, make(title));
+      const group = row.ref ? groups.get(title) : unlinked;
+      group[kind].push(kind === "decisions" ? { ...row, number: index + 1 } : row);
+    });
+  }
+  return { groups: [...groups.values()], unlinked };
+}
+function explanation(data, cite, prose, t, draftFor) {
+  const { groups, unlinked } = groupTopics(data, data.topics);
+  const status = {
+    done: t("Done", "Fatto"),
+    partial: t("Partial", "Parziale"),
+    not_done: t("Not done", "Non fatto"),
+    unclear: t("Unclear", "Non verificabile"),
+  };
+  const sheet = el("div", "report");
+  const section = (name, cls = "") => {
+    const node = el("section", cls, el("h2", "", name));
+    sheet.append(node);
+    return node;
+  };
+  const entry = (row, label) => {
+    return el("div", "entry", el("div", "entry-text", label, prose(row.text), cite(row.ref)), draftFor?.(row));
+  };
+  const links = new Map();
+  const focus = data.local ? data.qa : data.judgment;
+  if (focus.length) {
+    const block = section(
+      data.local ? t("What to test", "Cosa verificare") : t("Needs your judgment", "Serve il tuo giudizio"),
+      "focus",
+    );
+    for (const row of focus) {
+      const title = data.topics?.[row.ref];
+      const heading = title ? el("strong", "", title) : null;
+      if (heading) links.set(heading, title);
+      block.append(entry(row, heading));
+    }
+  }
+  function contents(group, parent) {
+    for (const row of group.changes) parent.append(entry(row));
+    for (const row of group.requested) {
+      const prompt = el(
+        "div",
+        "requirement",
+        el(
+          "div",
+          "requirement-head",
+          el("span", "category", t("Request ", "Richiesta ") + row.item),
+          el("span", "status " + row.status, status[row.status]),
+        ),
+        el("strong", "", row.question),
+      );
+      parent.append(entry(row, prompt));
+    }
+    for (const row of group.extras) parent.append(entry(row, el("strong", "extra", t("Not asked", "Non richiesto"))));
+    if (group.decisions.length) {
+      const ids = group.decisions.map((row) => "D" + row.number).join(", ");
+      const name = group.decisions.length > 1 ? t("Decisions", "Decisioni") : t("Decision", "Decisione");
+      const details = el("details", "decisions", el("summary", "", name + " · " + ids));
+      details.open = !group.changes.length;
+      for (const row of group.decisions)
+        details.append(entry(row, group.decisions.length > 1 ? el("strong", "category", "D" + row.number) : null));
+      parent.append(details);
+    }
+  }
+  if (groups.length) {
+    const block = section(
+      data.local ? t("Before → After", "Prima → Dopo") : t("What changes", "Cosa cambia"),
+      "topics",
+    );
+    for (const group of groups) {
+      const topic = el("article", "topic", el("h3", "", group.title));
+      for (const [heading, title] of links) {
+        if (title !== group.title) continue;
+        const jump = el("button", "topic-link", title + " ↓");
+        jump.type = "button";
+        jump.addEventListener("click", () => {
+          topic.scrollIntoView({ block: "start" });
+          topic.focus({ preventScroll: true });
+        });
+        topic.tabIndex = -1;
+        heading.replaceChildren(jump);
+      }
+      contents(group, topic);
+      block.append(topic);
+    }
+  }
+  if (unlinked.requested.length || unlinked.extras.length || unlinked.decisions.length || unlinked.changes.length) {
+    contents(unlinked, section(t("Without a direct reference", "Senza riferimento diretto")));
+  }
+  if (data.unresolved.length) {
+    const block = section(t("Open questions", "Questioni aperte"));
+    for (const text of data.unresolved) block.append(entry({ text }));
+  }
+  return sheet;
+}
+function setupView(target, input, cite, mount, host) {
+  target.draw = (draw) => {
+    let state,
+      mounted = false;
+    const root = el("div", "ev");
+    const save = (next) => {
+      state = next;
+      host?.setWidgetState?.({ modelContent: null, privateContent: state })?.catch(() => {});
+    };
+    function render(saved) {
+      if (mounted && JSON.stringify(saved) === JSON.stringify(state)) return;
+      state = saved;
+      root.replaceChildren();
+      draw({
+        root,
+        el,
+        cite,
+        state: state ?? {},
+        save,
+        result: input.result,
+        findings: input.initial.findings,
+        topics: input.topics,
+      });
+      if (!mounted && root.hasChildNodes()) {
+        mount(root);
+        mounted = true;
+      }
+    }
+    render(host?.widgetState?.privateContent);
+    if (host)
+      window.addEventListener("openai:set_globals", (event) => {
+        const globals = event.detail?.globals;
+        if (globals && Object.hasOwn(globals, "widgetState")) render(globals.widgetState?.privateContent);
+      });
+  };
+}
+function reviewContent({ initial, result, local = {} }) {
+  if (result?.summary) return result;
+  const facts = initial.findings;
+  const cited = (row) => row?.text && facts.some((item) => item.ref === row.ref);
+  const changes = facts
+    .filter((item) => item.before)
+    .map(({ before, fact, ref }) => ({ text: before + " → " + fact, ref }));
+  const first = facts[0];
+  return {
+    local: true,
+    summary: cited(local.summary) ? local.summary : { text: first.fact, ref: first.ref },
+    changes,
+    qa: (local.qa || []).filter(cited),
+    judgment: [],
+    decisions: [],
+    extras: [],
+    requested: [],
+    unresolved: initial.unresolved,
+  };
+}
+function displayData(raw) {
+  const { initial, topics = {}, lang = "en" } = raw;
+  return { result: reviewContent(raw), initial, topics, lang };
+}
+function decode(payload) {
+  return JSON.parse(
+    new TextDecoder("utf-8", { fatal: true }).decode(Uint8Array.from(atob(payload), (c) => c.charCodeAt(0))),
+  );
+}
+const revision=(value) => (typeof value === "string" && /^(?:[a-f0-9]{40}|[a-f0-9]{64})$/.test(value) ? value : null);
+function project(meta) {
+  const match = /^https:\/\/github\.com\/([a-z0-9-]+\/[a-z0-9_.-]+)\/pull\/([1-9]\d*)\/?$/i.exec(meta?.url);
+  if (!match || /\/\.{1,2}$/.test(match[1]) || !revision(meta.head)) return { title: "Local changes" };
+  return {
+    repo: match[1],
+    number: match[2],
+    head: meta.head,
+    base: revision(meta.mergeBase),
+    title: meta.title || "Pull request",
+  };
+}
+function snapshot({ result, initial, refs, source }) {
+  const pr = project(source.review);
+  const evidence = new Map();
+  for (const [id, { path, side, line }] of refs) {
+    const sha = side === "B" ? pr.base : pr.head;
+    const url =
+      sha && Number.isSafeInteger(line) && line > 0 && path.split("/").every((p) => p && p !== "." && p !== "..")
+        ? "https://github.com/" +
+          pr.repo +
+          "/blob/" +
+          sha +
+          "/" +
+          path.split("/").map(encodeURIComponent).join("/") +
+          "#L" +
+          line
+        : null;
+    const finding = initial.findings?.find((f) => f.ref === id);
+    evidence.set(id, { path, side, line, url, fact: finding?.fact, before: finding?.before });
+  }
+  const point = ({ text, ref }) => ({ text, ref });
+  const data = {
+    pr,
+    ...(result.local && { local: true, qa: result.qa.map(point) }),
+    summary: point(result.summary),
+    judgment: result.judgment.map(point),
+    changes: result.changes.map(point),
+    decisions: result.decisions.map(point),
+    extras: result.extras.map(point),
+    requested: result.requested.map((row) => ({
+      ...point(row),
+      item: row.item,
+      status: row.status,
+      question: initial.requested[row.item - 1],
+    })),
+    unresolved: result.unresolved,
+  };
+  return { data, evidence };
+}
+function fromHost() {
+  const encoded = document.getElementById("data").textContent.trim();
+  const raw = decode(encoded);
+  const { initial, topics, lang, result } = displayData(raw);
+  const { data, evidence } = snapshot({
+    result,
+    initial,
+    refs: new Map(Object.entries(raw.refs || {})),
+    source: { review: raw.pr },
+  });
+  for (const { ref, fact, before } of initial.findings) {
+    if (!evidence.has(ref)) evidence.set(ref, { fact, before });
+  }
+  return { ...data, evidence: Object.fromEntries(evidence), topics, lang, input: { initial, result, topics } };
+}
+"use strict";
+const data = fromHost();
+const { pr, evidence } = data;
+const t = (en, it) => (data.lang === "it" ? it : en);
+document.documentElement.lang = t("en", "it");
+const symbol = {
+  draft: "M5 3h10v4M5 3v18h14v-7M10 16l1-4L19 4l3 3-8 8z",
+  arrow: "M4 12h16m-6-6 6 6-6 6",
+  open: "M14 4h6v6M20 4l-9 9M9 5H4v15h15v-5",
+  plus: "M12 5v14M5 12h14",
+  checked: "M4 12l5 5L20 6",
+  close: "M6 6l12 12M6 18 18 6",
+  lock: "M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 15v2",
+  pr: "M6 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6v8a3 3 0 1 0 .1 0M18 16a3 3 0 1 0 .1 0L18 9q0-4-4-4h-2m3-3-3 3 3 3",
+  file: "M5 3v18h14V9l-6-6H5M13 3v6h6M9 13h6m-6 4h5",
+  sliders: "M4 7h3m4 0h9M4 17h9m4 0h3M7 4v6h4V4zM13 14v6h4v-6z",
+  reset: "M4 4v6h6M4 10a8 8 0 1 1 1 7",
+  copy: "M8 8h12v13H8zM15 5V3H4v13h1",
+  save: "M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5",
+  chevron: "m7 10 5 5 5-5",
+};
+function icon(name) {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  const path = document.createElementNS(svg.namespaceURI, "path");
+  svg.classList.add("icon");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("aria-hidden", "true");
+  path.setAttribute("d", symbol[name]);
+  svg.append(path);
+  return svg;
+}
+function action(cls, fn, ...children) {
+  const btn = el("button", cls, ...children);
+  btn.type = "button";
+  btn.addEventListener("click", fn);
+  return btn;
+}
+function external(url, ...children) {
+  const a = el("a", "", ...children);
+  a.href = url;
+  a.rel = "noopener noreferrer";
+  a.target = "_blank";
+  return a;
+}
+const draft = el("textarea");
+draft.autocomplete = "off";
+draft.spellcheck = false;
+draft.setAttribute("aria-label", t("Edit private review draft", "Modifica la bozza della review"));
+draft.placeholder = t(
+  "Collect points from the review or type your own notes here.",
+  "Raccogli i punti della review o scrivi qui i tuoi appunti.",
+);
+const draftButton = action("primary", showDraft, icon("draft"), t("Review draft", "Bozza"));
+const draftStatus = el("span", "subtle");
+draftStatus.setAttribute("role", "status");
+const copy = action(
+  "primary",
+  async () => {
+    try {
+      await navigator.clipboard.writeText(draft.value);
+      draftStatus.textContent = t("Copied", "Copiato");
+    } catch {
+      draft.focus();
+      draft.select();
+      draftStatus.textContent = t(
+        "Text selected. Use your keyboard to copy.",
+        "Testo selezionato. Copialo con la tastiera.",
+      );
+    }
+  },
+  icon("copy"),
+  t("Copy draft", "Copia bozza"),
+);
+const save = action(
+  "secondary",
+  () => {
+    const blob = URL.createObjectURL(new Blob([draft.value], { type: "text/plain;charset=utf-8" }));
+    const link = el("a");
+    link.download = "eli5-review.txt";
+    link.href = blob;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(blob), 10000);
+    draftStatus.textContent = t("Save requested", "Salvataggio richiesto");
+  },
+  icon("save"),
+  t("Save text", "Salva testo"),
+);
+const dialog = el("dialog");
+dialog.setAttribute("aria-labelledby", "dialog-title");
+function modal(title, ...children) {
+  const heading = el("h2", "", title);
+  heading.id = "dialog-title";
+  const close = action("quiet", () => dialog.close(), icon("close"));
+  close.setAttribute("aria-label", t("Close", "Chiudi"));
+  dialog.replaceChildren(el("div", "row spread", heading, close), ...children);
+  dialog.showModal();
+}
+function showDraft() {
+  draftStatus.textContent = "";
+  modal(
+    t("Private draft", "Bozza privata"),
+    el(
+      "p",
+      "subtle",
+      t(
+        "Nothing is posted. Copy or save your notes before closing this page.",
+        "Copia o salva gli appunti prima di chiudere la pagina.",
+      ),
+    ),
+    draft,
+    el("div", "row wrap", copy, save, draftStatus),
+  );
+  draft.focus();
+}
+const notes = new Map();
+function updateDraft() {
+  draftStatus.textContent = "";
+  const empty = !draft.value.trim();
+  copy.disabled = save.disabled = empty;
+  draftButton.classList.toggle("filled", !empty);
+  for (const [btn, { text, label }] of notes) {
+    const saved = draft.value.includes(text);
+    const description = saved ? t("In draft", "In bozza") : label;
+    btn.title = description;
+    btn.setAttribute("aria-label", description);
+    btn.replaceChildren(icon(saved ? "checked" : "plus"));
+    if (!btn.classList.contains("compact")) btn.append(description);
+    btn.disabled = saved;
+  }
+}
+draft.addEventListener("input", updateDraft);
+function add(text, label) {
+  const btn = action(label ? "add" : "add compact", () => {
+    draft.value = (draft.value.trim() ? draft.value.trim() + "\n\n" : "") + text;
+    updateDraft();
+  });
+  notes.set(btn, { text, label: label ?? t("Add to draft", "Aggiungi alla bozza") });
+  updateDraft();
+  return btn;
+}
+function locationOf(ref) {
+  const e = evidence[ref];
+  if (!e.path) return ref;
+  return (e.side === "B" ? t("Before · ", "Prima · ") : "") + e.path.split("/").pop() + ":" + e.line;
+}
+function sourceLine(ref) {
+  const e = evidence[ref];
+  if (!e.path) return null;
+  const details = el(
+    "div",
+    "source",
+    el("span", "eyebrow", e.side === "B" ? t("Before", "Prima") : t("After", "Dopo")),
+    el("code", "", e.path + ":" + e.line),
+  );
+  if (e.url) details.append(external(e.url, t("View on GitHub", "Apri su GitHub"), icon("open")));
+  return details;
+}
+function observation(ref) {
+  const e = evidence[ref];
+  const content = el("div", "observation");
+  if (e.before) content.append(el("p", "subtle", el("strong", "", t("Before · ", "Prima · ")), e.before));
+  if (e.fact) content.append(el("p", "", e.before ? el("strong", "", t("After · ", "Dopo · ")) : null, e.fact));
+  return content;
+}
+function cite(ref, showSide = true) {
+  if (!ref || !Object.hasOwn(evidence, ref)) return;
+  const e = evidence[ref];
+  const button = action(
+    "cite",
+    () => modal(ref + " · " + (data.topics?.[ref] || t("Evidence", "Fonte")), observation(ref), sourceLine(ref)),
+    icon("file"),
+    el("span", "line", ref),
+  );
+  if (e.path) {
+    button.append(
+      el(
+        "span",
+        "filename",
+        "\u00a0·\u00a0" + (showSide && e.side === "B" ? t("Before · ", "Prima · ") : "") + e.path.split("/").pop(),
+      ),
+      el("span", "line line-number", ":" + e.line),
+    );
+    button.title = e.path + ":" + e.line;
+    button.setAttribute("aria-label", ref + " · " + button.title);
+  }
+  return button;
+}
+const referenceGroup = /\((R[1-9]\d{0,2}(?:,\s*R[1-9]\d{0,2})*)\)/g;
+function prose(text) {
+  const block = el("p");
+  let offset = 0;
+  for (const match of text.matchAll(referenceGroup)) {
+    block.append(text.slice(offset, match.index));
+    for (const id of match[1].split(/,\s*/)) block.append(cite(id) ?? "(" + id + ")", " ");
+    offset = match.index + match[0].length;
+  }
+  block.append(text.slice(offset));
+  return block;
+}
+function draftFor(row) {
+  const note = row.text.replace(
+    referenceGroup,
+    (_, group) =>
+      "(" +
+      group
+        .split(/,\s*/)
+        .map((id) => (Object.hasOwn(evidence, id) ? locationOf(id) : id))
+        .join(", ") +
+      ")",
+  );
+  const source = row.ref && Object.hasOwn(evidence, row.ref) ? " (" + locationOf(row.ref) + ")" : "";
+  return add((row.question ? row.question + "\n" : "") + note + source);
+}
+const title = el("h1", "", pr.repo ? pr.title : t("Local changes", "Modifiche locali"));
+document.title = "ELI5 · " + (pr.repo ? pr.repo + " #" + pr.number : pr.title);
+// The ELI5 mark, as in the site header.
+const logo = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+logo.classList.add("mark");
+logo.setAttribute("viewBox", "84 108 348 296");
+logo.setAttribute("aria-hidden", "true");
+for (const [y, width, fill] of [
+  [111, 237, "#ecece9"],
+  [191, 212, "#8f9298"],
+  [351, 254, "#8f9298"],
+]) {
+  const bar = document.createElementNS(logo.namespaceURI, "rect");
+  for (const [k, v] of Object.entries({ x: 96, y, width, height: 50, rx: 10, fill })) bar.setAttribute(k, v);
+  logo.append(bar);
+}
+const stroke = document.createElementNS(logo.namespaceURI, "path");
+stroke.setAttribute(
+  "d",
+  "M95 273C180 268 330 266 421 268C428 270 431 276 427 281C433 285 434 293 428 297L432 304C431 311 426 317 418 319C330 322 190 324 96 325C89 323 87 317 91 312C86 306 87 298 92 294L87 288C88 281 90 275 95 273Z",
+);
+stroke.setAttribute("fill", "#f28a4a");
+logo.append(stroke);
+const bar = el(
+  "header",
+  "",
+  el(
+    "div",
+    "shell row spread",
+    el(
+      "div",
+      "row identity",
+      logo,
+      el("strong", "", data.local ? t("Local review", "Review locale") : "ELI5"),
+      pr.repo
+        ? external(
+            "https://github.com/" + pr.repo + "/pull/" + pr.number,
+            icon("pr"),
+            pr.repo + " #" + pr.number,
+            icon("open"),
+          )
+        : null,
+    ),
+    el("div", "row", el("span", "private", icon("lock"), t("Local only", "In locale")), draftButton),
+  ),
+);
+const tabs = el("nav");
+tabs.setAttribute("aria-label", t("Review views", "Sezioni della review"));
+const main = el(
+  "main",
+  "shell",
+  el("div", "headline", title, el("div", "summary", prose(data.summary.text), cite(data.summary.ref))),
+  tabs,
+);
+const views = [];
+main.id = "eli5-review";
+function tab(name, body, first = false) {
+  const button = action(
+    "",
+    () => {
+      for (const view of views) {
+        view.button.setAttribute("aria-pressed", view.button === button);
+        view.body.hidden = view.button !== button;
+      }
+    },
+    name,
+  );
+  views.push({ button, body });
+  if (first) tabs.prepend(button);
+  else tabs.append(button);
+  main.append(body);
+  if (first) button.click();
+}
+tab(t("Explanation", "Spiegazione"), explanation(data, cite, prose, t, draftFor));
+const entries = Object.entries(evidence);
+tab(
+  t("Evidence · ", "Fonti · ") + entries.length,
+  el(
+    "div",
+    "card sources",
+    el(
+      "div",
+      "row spread",
+      el("h2", "", t("Source references", "Riferimenti al codice")),
+      pr.head ? el("code", "", pr.head.slice(0, 8)) : null,
+    ),
+    ...entries.map(([id]) =>
+      el(
+        "article",
+        "point",
+        el("strong", "", id + (data.topics?.[id] ? " · " + data.topics[id] : "")),
+        observation(id),
+        sourceLine(id),
+      ),
+    ),
+  ),
+);
+document.body.append(bar, main, dialog);
+tabs.firstElementChild.click();
+setupView(main, data.input, cite, root => tab(t("Overview","Panoramica"),el("section","card",root),true));
+updateDraft();
+</script><script>/*ELI5_VIEW_JS*/</script></body></html>

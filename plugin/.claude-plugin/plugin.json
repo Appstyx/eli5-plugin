@@ -1,0 +1,26 @@
+{
+  "name": "eli5",
+  "version": "1.0.0",
+  "description": "Explain a pull request or local changes, with an interactive visual review traced to the code: what changes, asked vs. done, what needs your judgment. One personal run per explanation.",
+  "author": {
+    "name": "Appstyx",
+    "email": "hello@eli5bot.com",
+    "url": "https://eli5bot.com"
+  },
+  "homepage": "https://eli5bot.com",
+  "network": {
+    "hosts": [
+      "api.eli5bot.com"
+    ]
+  },
+  "repository": "https://github.com/Appstyx/eli5-plugin",
+  "license": "MIT",
+  "keywords": [
+    "pull requests",
+    "developer tools"
+  ],
+  "documentationUrl": "https://github.com/Appstyx/eli5-plugin#readme",
+  "privacyPolicyUrl": "https://eli5bot.com/privacy.html",
+  "supportUrl": "https://github.com/Appstyx/eli5-plugin#support",
+  "termsOfServiceUrl": "https://eli5bot.com/terms.html"
+}

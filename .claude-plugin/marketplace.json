@@ -1,0 +1,14 @@
+{
+  "name": "eli5bot",
+  "owner": {
+    "name": "ELI5 bot"
+  },
+  "plugins": [
+    {
+      "name": "eli5",
+      "description": "Explain a GitHub pull request or local changes with your personal ELI5 runs. Sign in through GitHub in your browser.",
+      "source": "./plugin"
+    }
+  ],
+  "description": "Explain a pull request or local changes through ELI5."
+}

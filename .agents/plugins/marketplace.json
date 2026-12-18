@@ -1,0 +1,20 @@
+{
+  "name": "eli5bot",
+  "interface": {
+    "displayName": "ELI5 bot"
+  },
+  "plugins": [
+    {
+      "name": "eli5",
+      "source": {
+        "source": "local",
+        "path": "./plugin"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}
