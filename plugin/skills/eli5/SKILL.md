@@ -35,6 +35,7 @@ What the review covers, for its page. Every field is optional.
 | `repo`, `branch` | For local changes: `owner/name` or the folder's name, and the branch |
 | `head`, `base` | Full commit SHAs of the PR head and merge base |
 | `lang` | ISO 639-1 code of the review's language |
+| `visual` | `true`: the review's drawing follows with `draw` |
 | `refs` | `[{ref, path, line, side}]`: where each finding is. Paths are repository-relative, lines start at 1. `side` is `F` for the head (default) or `B` for the merge base |
 
 ## Follow-up and result
@@ -47,4 +48,4 @@ For `result.checks`, call `eli5.answer({id, answers, refs})` with 1–3 answers 
 
 `eli5.recover({id})` returns the completed result on the same connection for 15 minutes.
 
-Generate a [review UI](REVIEW.md) specific to this diff. Draw the behavior in the inline and full views, with controls only for meaningful inputs. Group the explanation by behavior with local source citations.
+Generate a [review UI](REVIEW.md) specific to this diff. Draw the behavior in the inline and full views, with controls only for meaningful inputs, and send the drawing with `eli5.draw` so the review's page shows the same one. Group the explanation by behavior with local source citations.

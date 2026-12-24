@@ -42,6 +42,7 @@ The connector has no repository access. Use a repository integration in the assi
 | --- | --- |
 | `explain` | Start here with `initial`, and `about` for what the review covers. Returns the review ID and the explanation with the address of its page, or one set of follow-up questions. Identical submissions on this connection reuse the run for 15 minutes. |
 | `answer` | Supplies the answers to those checks and completes the same run. |
+| `draw` | Puts the visual your assistant drew on the review’s page. No charge. |
 | `recover` | Retrieves a finished review on the same connection for 15 minutes without another charge. |
 
 ## Support

@@ -30,13 +30,13 @@ Each completed explanation uses one run from the connected account. A review can
 
 ## Data flow
 
-Your coding assistant reads the diff, relevant context and PR details under its own data policy. It sends its observations, requests, open questions and opaque references to ELI5 and its model provider, and, when ELI5 asks, excerpts of up to 1,000 characters of the code behind an observation. It also sends what the review is about: the PR's title, address and commits, or a title, repository and branch for local changes, with the file and line of each citation.
+Your coding assistant reads the diff, relevant context and PR details under its own data policy. It sends its observations, requests, open questions and opaque references to ELI5 and its model provider, and, when ELI5 asks, excerpts of up to 1,000 characters of the code behind an observation. It also sends what the review is about: the PR's title, address and commits, or a title, repository and branch for local changes, with the file and line of each citation, and the view it drew.
 
 ELI5 keeps the finished review on [your account](https://eli5bot.com/accounts), under Recent runs, until you delete it or for 24 months. Only you can open it, unless you create a link there. Pending observations expire after 15 minutes plus cleanup time. The service keeps individual receipts for 25 hours and monthly usage and cost totals longer. Within 15 minutes, the same connected assistant can recover a missing result with its run ID without spending another run.
 
 ## Review views
 
-The assistant draws a view for each change with local JavaScript and the review data: a timeline for timing, actual dimensions for a layout, a table for fixed outcomes. **Explanation** groups the request, outcome, decisions and additional changes by behavior, and each citation opens the observations before and after the change.
+The assistant draws a view for each change with local JavaScript and the review data: a timeline for timing, actual dimensions for a layout, a table for fixed outcomes. **Explanation** groups the request, outcome, decisions and additional changes by behavior, and each citation opens the observations before and after the change. The review’s page on eli5bot.com shows the same view.
 
 On hosts with inline visualizations, the assistant shows a compact review in the conversation. Claude Code Desktop opens the full HTML review in the Browser pane; terminals get a link and summary. Without file output, the assistant replies with cited text. The full review file contains local paths and observations; the inline view omits the citation map. Opening an external citation contacts GitHub.
 

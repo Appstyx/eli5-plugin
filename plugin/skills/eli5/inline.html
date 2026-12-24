@@ -540,6 +540,49 @@ function decode(payload) {
     new TextDecoder("utf-8", { fatal: true }).decode(Uint8Array.from(atob(payload), (c) => c.charCodeAt(0))),
   );
 }
+function citations(findings, topics, t) {
+  const panel = el("aside", "e-observation");
+  panel.setAttribute("aria-live", "polite");
+  const close = el("button", "cursor-interaction", t("Close", "Chiudi"));
+  let selected;
+  function dismiss() {
+    selected?.setAttribute("aria-expanded", "false");
+    panel.remove();
+    selected = undefined;
+  }
+  close.addEventListener("click", () => {
+    selected?.focus();
+    dismiss();
+  });
+  const fact = (row) =>
+    el(
+      "div",
+      "e-fact",
+      el("strong", "", row.ref + (topics[row.ref] ? " · " + topics[row.ref] : "")),
+      row.before ? el("p", "", t("Before · ", "Prima · ") + row.before) : null,
+      el("p", "", (row.before ? t("After · ", "Dopo · ") : "") + row.fact),
+    );
+  function cite(ref) {
+    const row = findings.find((item) => item.ref === ref);
+    if (!row) return;
+    const btn = el("button", "cite cursor-interaction", ref);
+    btn.type = "button";
+    btn.setAttribute("aria-expanded", "false");
+    btn.addEventListener("click", () => {
+      const open = selected !== btn;
+      dismiss();
+      if (!open) return;
+      selected = btn;
+      btn.setAttribute("aria-expanded", "true");
+      panel.replaceChildren(close, fact(row));
+      const anchor = btn.closest(".entry,.e-lead,.ev");
+      anchor.after(panel);
+      panel.scrollIntoView({ block: "nearest" });
+    });
+    return btn;
+  }
+  return { cite, fact };
+}
 function inlineData(payload) {
   return displayData(decode(payload));
 }
@@ -548,46 +591,7 @@ function inlineData(payload) {
       const { initial, result, topics, lang } = input;
       const t = (en, it) => (lang === "it" ? it : en);
       target.lang = t("en", "it");
-      const panel = el("aside", "e-observation");
-      panel.setAttribute("aria-live", "polite");
-      const close = el("button", "cursor-interaction", t("Close", "Chiudi"));
-      let selected;
-      function dismiss() {
-        selected?.setAttribute("aria-expanded", "false");
-        panel.remove();
-        selected = undefined;
-      }
-      close.addEventListener("click", () => {
-        selected?.focus();
-        dismiss();
-      });
-      const fact = (row) =>
-        el(
-          "div",
-          "e-fact",
-          el("strong", "", row.ref + (topics[row.ref] ? " · " + topics[row.ref] : "")),
-          row.before ? el("p", "", t("Before · ", "Prima · ") + row.before) : null,
-          el("p", "", (row.before ? t("After · ", "Dopo · ") : "") + row.fact),
-        );
-      function cite(ref) {
-        const row = initial.findings.find((item) => item.ref === ref);
-        if (!row) return;
-        const btn = el("button", "cite cursor-interaction", ref);
-        btn.type = "button";
-        btn.setAttribute("aria-expanded", "false");
-        btn.addEventListener("click", () => {
-          const open = selected !== btn;
-          dismiss();
-          if (!open) return;
-          selected = btn;
-          btn.setAttribute("aria-expanded", "true");
-          panel.replaceChildren(close, fact(row));
-          const anchor = btn.closest(".entry,.e-lead,.ev");
-          anchor.after(panel);
-          panel.scrollIntoView({ block: "nearest" });
-        });
-        return btn;
-      }
+      const { cite, fact } = citations(initial.findings, topics, t);
       const lead = el(
         "p",
         "e-lead",

@@ -43,4 +43,6 @@ for name in ("inline.html", "review.html"):
     Path(name).write_text(html.replace("/*ELI5_VIEW_JS*/", draw), encoding="utf-8")
 ```
 
+Call `eli5.draw({id, view, topics})` with the review's `id`, the text of `view.js` unchanged (up to 24,000 characters) and the `topics` map. The review's page on eli5bot.com then shows this drawing. Calling it again replaces it.
+
 Render the inline fragment with the host's visualization tool when available: Visualize in Codex, and in Claude the widget tool (`show_widget`), passing the assembled `inline.html` unchanged. Link the standalone `review.html` and the review's `url` in the reply. Claude Code Desktop opens it in the Browser pane. Terminal output includes a summary and the local link.
