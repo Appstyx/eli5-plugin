@@ -30,7 +30,7 @@ Inside Claude Code, the same steps are `/plugin marketplace add Appstyx/eli5-plu
 - “Use ELI5 to explain this pull request.” Include its URL. One completed explanation uses one personal run, including any follow-up checks.
 - “Show my last ELI5 result as an interactive visual review.” Reopen a completed result without another run.
 
-Your assistant needs access to the comparison. It sends its observations to ELI5 and its model provider, and short code excerpts when ELI5 asks for them. See [data flow, retention and recovery](plugin/README.md). Full interactive reviews are private HTML files when supported. Hosts without file output display a cited explanation.
+Your assistant needs access to the comparison. It sends its observations to ELI5 and its model provider, and short code excerpts when ELI5 asks for them. Every review is also kept on [your account](https://eli5bot.com/accounts), private until you share its link. See [data flow, retention and recovery](plugin/README.md). Full interactive reviews are private HTML files when supported. Hosts without file output display a cited explanation.
 
 ## Remote connector
 
@@ -40,7 +40,7 @@ The connector has no repository access. Use a repository integration in the assi
 
 | Tool | What it does |
 | --- | --- |
-| `explain` | Start here with `initial`. Returns the review ID and the explanation or one set of follow-up questions. Identical submissions on this connection reuse the run for 15 minutes. |
+| `explain` | Start here with `initial`, and `about` for what the review covers. Returns the review ID and the explanation with the address of its page, or one set of follow-up questions. Identical submissions on this connection reuse the run for 15 minutes. |
 | `answer` | Supplies the answers to those checks and completes the same run. |
 | `recover` | Retrieves a finished review on the same connection for 15 minutes without another charge. |
 
